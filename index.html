@@ -1,87 +1,113 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Color Wheel Scratchpad</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Color Wheel Generator offline-ready dengan pola harmoni warna, salin HEX, dan ekspor JPG/JSON.">
+    <title>Color Wheel Generator</title>
+    <link rel="manifest" href="manifest.json">
+    <!-- Memuat Tailwind CSS untuk styling yang bersih dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet terpisah -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30">
-  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:px-5">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Color Wheel</h1>
-        </div>
-        <p class="text-xs text-slate-400 mt-0.5">Scratchpad harmoni warna • offline ready</p>
-      </div>
+<body class="min-h-screen bg-white text-gray-800 antialiased">
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="randomBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition active:scale-[0.98]">
-          Acak Warna
-        </button>
-        <button id="copyAllBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-xl transition active:scale-[0.98]">
-          Salin Hex
-        </button>
-        <button id="downloadPngBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition active:scale-[0.98]">
-          PNG
-        </button>
-        <button id="downloadJsonBtn" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl transition active:scale-[0.98]">
-          JSON
-        </button>
-      </div>
-    </header>
-
-    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5">
-        <div id="wheelContainer" class="relative w-full aspect-square max-w-[360px] mx-auto select-none">
-          <canvas id="wheelCanvas" class="w-full h-full rounded-full shadow-2xl ring-1 ring-white/10"></canvas>
-          <div id="wheelMarkers" class="pointer-events-none absolute inset-0"></div>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
-              <span>Lightness</span>
-              <span id="lightValue" class="font-mono text-slate-200">55%</span>
+    <!-- Container Utama -->
+    <div class="max-w-5xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Header Minimalis -->
+        <header class="mb-8 border-b border-gray-100 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900">Color Wheel Generator</h1>
+                    <span id="offlineBadge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Offline</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Geser titik pada roda warna untuk menemukan harmoni warna yang pas.</p>
             </div>
-            <input id="lightSlider" type="range" min="15" max="85" value="55" class="w-full accent-indigo-500" />
-          </div>
-
-          <div>
-            <div class="text-xs text-slate-400 mb-2">Harmoni</div>
-            <div id="harmonyGroup" class="grid grid-cols-3 gap-1.5">
-              <button data-harmony="complementary" class="harmony-btn active">Komplemen</button>
-              <button data-harmony="analogous" class="harmony-btn">Analog</button>
-              <button data-harmony="triadic" class="harmony-btn">Triadik</button>
-              <button data-harmony="split" class="harmony-btn">Split</button>
-              <button data-harmony="tetradic" class="harmony-btn">Tetradik</button>
-              <button data-harmony="monochromatic" class="harmony-btn">Mono</button>
+            <div class="flex flex-wrap gap-2">
+                <button id="btnInstallPwa" class="hidden px-4 py-2 text-sm font-medium text-gray-900 bg-amber-50 border border-amber-300 rounded-lg hover:bg-amber-100 transition flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path></svg>
+                    Install PWA
+                </button>
+                <button id="btnDownloadJpg" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download JPG
+                </button>
+                <button id="btnDownloadJson" class="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    Download JSON
+                </button>
             </div>
-          </div>
-        </div>
-      </section>
+        </header>
 
-      <section class="lg:col-span-7 space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-semibold text-slate-200">Palet Aktif</h2>
-          <span id="statusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-            Online
-          </span>
-        </div>
-        <div id="paletteGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-      </section>
-    </main>
-  </div>
+        <!-- Grid Konten Utama -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            <!-- Kolom Kiri: Roda Warna & Kontrol -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+                <!-- Canvas Roda Warna -->
+                <div class="relative w-full max-w-[340px] aspect-square flex items-center justify-center mb-6">
+                    <canvas id="colorWheelCanvas" class="w-full h-full rounded-full shadow-sm border border-gray-100"></canvas>
+                </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
+                <!-- Kontrol Kecerahan (Lightness) -->
+                <div class="w-full max-w-[340px] space-y-2 mb-6">
+                    <div class="flex justify-between text-xs font-medium text-gray-500">
+                        <span>Kecerahan (Lightness)</span>
+                        <span id="lightnessValue">50%</span>
+                    </div>
+                    <input type="range" id="lightnessSlider" min="15" max="85" value="50" class="w-full">
+                </div>
 
-  <script src="./app.js"></script>
+                <!-- Pilihan Pola Harmoni -->
+                <div class="w-full max-w-[340px]">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Pola Harmoni</label>
+                    <div class="grid grid-cols-2 gap-2" id="harmonyButtons">
+                        <button data-harmony="complementary" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Complementary</button>
+                        <button data-harmony="analogous" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Analogous</button>
+                        <button data-harmony="triadic" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Triadic</button>
+                        <button data-harmony="split" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Split Complementary</button>
+                        <button data-harmony="tetradic" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Tetradic (Square)</button>
+                        <button data-harmony="monochromatic" class="harmony-btn px-3 py-2 text-xs font-medium rounded-lg border transition text-left">Monochromatic</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Daftar Palet Warna -->
+            <div class="lg:col-span-7 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">Palet Warna Aktif</h2>
+                    <span class="text-xs text-gray-400">Klik kartu untuk menyalin HEX</span>
+                </div>
+
+                <!-- Grid Kartu Warna -->
+                <div id="paletteContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Kartu warna akan di-render oleh JavaScript -->
+                </div>
+
+                <!-- Pratinjau Gabungan (Strip) -->
+                <div class="mt-8">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Pratinjau Strip</h3>
+                    <div id="paletteStrip" class="w-full h-24 rounded-xl overflow-hidden flex border border-gray-200 shadow-sm">
+                        <!-- Strip warna akan di-render oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notifikasi Copy -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 z-50">
+        <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toastMessage">HEX disalin!</span>
+    </div>
+
+    <!-- JavaScript terpisah -->
+    <script src="script.js"></script>
 </body>
 </html>
