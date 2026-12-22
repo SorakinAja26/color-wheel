@@ -5,6 +5,13 @@
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-image: radial-gradient(circle at top, rgba(99, 102, 241, 0.12), transparent 55%);
+  overflow-x: hidden;
+}
+
+#wheelCanvas {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .harmony-btn {
