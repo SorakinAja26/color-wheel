@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-wheel-v3';
+const CACHE_NAME = 'color-wheel-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -33,9 +33,9 @@ self.addEventListener('fetch', (event) => {
   const isDocOrScript =
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.js');
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
 
-  // Network-first untuk halaman/script agar transisi online tidak nyangkut
   if (isSameOrigin && isDocOrScript) {
     event.respondWith(
       fetch(req)
@@ -53,7 +53,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first untuk aset lain, simpan hanya respons valid
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
