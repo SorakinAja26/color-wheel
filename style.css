@@ -1,60 +1,44 @@
-:root {
-  color-scheme: dark;
-}
-
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-image: radial-gradient(circle at top, rgba(99, 102, 241, 0.12), transparent 55%);
-  overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #1f2937;
+    /* Mencegah seleksi teks saat menggeser roda warna */
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-#wheelCanvas {
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
+/* Custom styling untuk slider lightness */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 10px;
+    border-radius: 9999px;
+    outline: none;
 }
 
-.harmony-btn {
-  padding: 0.5rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  border-radius: 0.75rem;
-  background: rgba(30, 41, 59, 0.9);
-  color: rgb(203, 213, 225);
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  transition: all 140ms ease;
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #374151;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
 }
 
-.harmony-btn:hover {
-  background: rgba(51, 65, 85, 0.95);
-  color: #fff;
+input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #374151;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
 }
 
-.harmony-btn.active {
-  background: rgb(79, 70, 229);
-  border-color: rgb(129, 140, 248);
-  color: #fff;
-}
-
-.wheel-marker {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
-  margin-top: -9px;
-  border-radius: 9999px;
-  border: 2.5px solid #fff;
-  box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.8), 0 4px 10px rgba(0, 0, 0, 0.45);
-}
-
-.wheel-marker.primary {
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  margin-top: -11px;
-}
-
-#toast.show {
-  opacity: 1;
-  transform: translate(-50%, -6px);
+canvas {
+    touch-action: none;
+    cursor: crosshair;
 }
