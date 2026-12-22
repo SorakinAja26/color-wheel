@@ -2,91 +2,86 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Color Wheel Studio</title>
+  <title>Color Wheel Scratchpad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" id="brandDot"></span>
-        <div>
-          <h1>Color Wheel</h1>
-          <p class="subtitle">Offline Design Scratchpad</p>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30">
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:px-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Color Wheel</h1>
         </div>
+        <p class="text-xs text-slate-400 mt-0.5">Scratchpad harmoni warna • offline ready</p>
       </div>
-      <div class="header-actions">
-        <button id="randomBtn" class="btn btn-ghost" title="Acak warna">Acak</button>
-        <button id="copyAllBtn" class="btn btn-primary">Salin Hex</button>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="randomBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition active:scale-[0.98]">
+          Acak Warna
+        </button>
+        <button id="copyAllBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-xl transition active:scale-[0.98]">
+          Salin Hex
+        </button>
+        <button id="downloadPngBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition active:scale-[0.98]">
+          PNG
+        </button>
+        <button id="downloadJsonBtn" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl transition active:scale-[0.98]">
+          JSON
+        </button>
       </div>
     </header>
 
-    <main class="layout">
-      <section class="card wheel-card">
-        <div class="wheel-wrap" id="wheelContainer">
-          <canvas id="wheelCanvas"></canvas>
-          <div id="markersLayer" class="markers-layer"></div>
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5">
+        <div id="wheelContainer" class="relative w-full aspect-square max-w-[360px] mx-auto select-none">
+          <canvas id="wheelCanvas" class="w-full h-full rounded-full shadow-2xl ring-1 ring-white/10"></canvas>
+          <div id="wheelMarkers" class="pointer-events-none absolute inset-0"></div>
         </div>
 
-        <div class="sliders">
-          <div class="slider-group">
-            <div class="slider-label">
-              <span>Hue</span>
-              <span id="hueVal">0°</span>
-            </div>
-            <input type="range" id="hueSlider" min="0" max="359" value="210" class="range range-hue" />
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-label">
-              <span>Saturation</span>
-              <span id="satVal">80%</span>
-            </div>
-            <input type="range" id="satSlider" min="0" max="100" value="80" class="range" />
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-label">
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
               <span>Lightness</span>
-              <span id="lightVal">55%</span>
+              <span id="lightValue" class="font-mono text-slate-200">55%</span>
             </div>
-            <input type="range" id="lightSlider" min="10" max="90" value="55" class="range" />
+            <input id="lightSlider" type="range" min="15" max="85" value="55" class="w-full accent-indigo-500" />
+          </div>
+
+          <div>
+            <div class="text-xs text-slate-400 mb-2">Harmoni</div>
+            <div id="harmonyGroup" class="grid grid-cols-3 gap-1.5">
+              <button data-harmony="complementary" class="harmony-btn active">Komplemen</button>
+              <button data-harmony="analogous" class="harmony-btn">Analog</button>
+              <button data-harmony="triadic" class="harmony-btn">Triadik</button>
+              <button data-harmony="split" class="harmony-btn">Split</button>
+              <button data-harmony="tetradic" class="harmony-btn">Tetradik</button>
+              <button data-harmony="monochromatic" class="harmony-btn">Mono</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="side-panel">
-        <div class="card">
-          <div class="section-head">
-            <h2>Harmoni Warna</h2>
-          </div>
-          <div class="harmony-grid" id="harmonyBtns">
-            <button class="chip active" data-harmony="complementary">Complementary</button>
-            <button class="chip" data-harmony="analogous">Analogous</button>
-            <button class="chip" data-harmony="triadic">Triadic</button>
-            <button class="chip" data-harmony="split">Split Comp.</button>
-            <button class="chip" data-harmony="tetradic">Tetradic</button>
-            <button class="chip" data-harmony="monochromatic">Monochrome</button>
-          </div>
+      <section class="lg:col-span-7 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-semibold text-slate-200">Palet Aktif</h2>
+          <span id="statusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            Online
+          </span>
         </div>
-
-        <div class="card">
-          <div class="section-head">
-            <h2>Palet Warna</h2>
-            <div class="export-actions">
-              <button id="downloadPngBtn" class="btn btn-sm btn-accent">PNG</button>
-              <button id="downloadJsonBtn" class="btn btn-sm btn-ghost">JSON</button>
-            </div>
-          </div>
-          <div id="paletteGrid" class="palette-grid"></div>
-        </div>
+        <div id="paletteGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </section>
     </main>
   </div>
 
-  <div id="toast" class="toast">Tersalin!</div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
+
   <script src="./app.js"></script>
 </body>
 </html>
